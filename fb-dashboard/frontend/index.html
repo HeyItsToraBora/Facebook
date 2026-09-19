@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook Pages Management Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h1><i class="fab fa-facebook"></i> FB Dashboard</h1>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-tab="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="accounts">
+                    <i class="fas fa-users"></i>
+                    <span>Accounts</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="pages">
+                    <i class="fas fa-globe"></i>
+                    <span>Pages</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="posts">
+                    <i class="fas fa-newspaper"></i>
+                    <span>Posts</span>
+                </a>
+                <a href="#" class="nav-item" data-tab="tasks">
+                    <i class="fas fa-tasks"></i>
+                    <span>Tasks</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search..." id="searchInput">
+                </div>
+                <div class="user-menu">
+                    <div class="user-info">
+                        <span>Admin</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Tab -->
+            <div class="tab-content active" id="tab-dashboard">
+                <div class="page-header">
+                    <h2>Dashboard</h2>
+                    <p>Overview of your Facebook pages management</p>
+                </div>
+                
+                <div class="stats-grid" id="statsGrid">
+                    <div class="stat-card">
+                        <div class="stat-icon accounts"><i class="fas fa-users"></i></div>
+                        <div class="stat-info">
+                            <h3 id="statTotalAccounts">0</h3>
+                            <p>Total Accounts</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon active"><i class="fas fa-user-check"></i></div>
+                        <div class="stat-info">
+                            <h3 id="statActiveAccounts">0</h3>
+                            <p>Active Accounts</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon pages"><i class="fas fa-globe"></i></div>
+                        <div class="stat-info">
+                            <h3 id="statTotalPages">0</h3>
+                            <p>Total Pages</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon posts"><i class="fas fa-newspaper"></i></div>
+                        <div class="stat-info">
+                            <h3 id="statTotalPosts">0</h3>
+                            <p>Total Posts</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon tasks"><i class="fas fa-tasks"></i></div>
+                        <div class="stat-info">
+                            <h3 id="statTotalTasks">0</h3>
+                            <p>Total Tasks</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon running"><i class="fas fa-play-circle"></i></div>
+                        <div class="stat-info">
+                            <h3 id="statRunningTasks">0</h3>
+                            <p>Running Tasks</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon completed"><i class="fas fa-check-circle"></i></div>
+                        <div class="stat-info">
+                            <h3 id="statCompletedTasks">0</h3>
+                            <p>Completed Tasks</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon reactions"><i class="fas fa-heart"></i></div>
+                        <div class="stat-info">
+                            <h3 id="statTotalReactions">0</h3>
+                            <p>Reactions Done</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-row">
+                    <div class="chart-card">
+                        <h3>Task Status</h3>
+                        <canvas id="taskStatusChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Reactions Distribution</h3>
+                        <canvas id="reactionsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Accounts Tab -->
+            <div class="tab-content" id="tab-accounts">
+                <div class="page-header">
+                    <h2>Accounts</h2>
+                    <button class="btn btn-primary" id="addAccountBtn">
+                        <i class="fas fa-plus"></i> Add Account
+                    </button>
+                </div>
+                
+                <div class="table-container">
+                    <table class="data-table" id="accountsTable">
+                        <thead>
+                            <tr>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th>Proxy</th>
+                                <th>Last Login</th>
+                                <th>Login Count</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div class="pagination" id="accountsPagination"></div>
+            </div>
+
+            <!-- Pages Tab -->
+            <div class="tab-content" id="tab-pages">
+                <div class="page-header">
+                    <h2>Pages</h2>
+                    <button class="btn btn-primary" id="addPageBtn">
+                        <i class="fas fa-plus"></i> Add Page
+                    </button>
+                </div>
+                
+                <div class="table-container">
+                    <table class="data-table" id="pagesTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Page ID</th>
+                                <th>URL</th>
+                                <th>Category</th>
+                                <th>Followers</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div class="pagination" id="pagesPagination"></div>
+            </div>
+
+            <!-- Posts Tab -->
+            <div class="tab-content" id="tab-posts">
+                <div class="page-header">
+                    <h2>Posts</h2>
+                    <div class="filter-group">
+                        <select id="pageFilter" class="form-select">
+                            <option value="">All Pages</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table class="data-table" id="postsTable">
+                        <thead>
+                            <tr>
+                                <th>Preview</th>
+                                <th>Page</th>
+                                <th>Message</th>
+                                <th>Type</th>
+                                <th>Reactions</th>
+                                <th>Comments</th>
+                                <th>Shares</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div class="pagination" id="postsPagination"></div>
+            </div>
+
+            <!-- Tasks Tab -->
+            <div class="tab-content" id="tab-tasks">
+                <div class="page-header">
+                    <h2>Reaction Tasks</h2>
+                    <button class="btn btn-primary" id="createTaskBtn">
+                        <i class="fas fa-plus"></i> Create Task
+                    </button>
+                </div>
+                
+                <div class="table-container">
+                    <table class="data-table" id="tasksTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Post</th>
+                                <th>Total Reactions</th>
+                                <th>Status</th>
+                                <th>Progress</th>
+                                <th>Success/Failed</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div class="pagination" id="tasksPagination"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Add Account Modal -->
+    <div class="modal" id="accountModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="accountModalTitle">Add Account</h3>
+                <button class="modal-close" onclick="closeModal('accountModal')">&times;</button>
+            </div>
+            <form id="accountForm">
+                <input type="hidden" id="accountId">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="accountEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="accountPassword" required>
+                </div>
+                <div class="form-group">
+                    <label>User Agent</label>
+                    <input type="text" id="accountUserAgent" placeholder="Mozilla/5.0...">
+                </div>
+                <div class="form-group">
+                    <label>Proxy (optional)</label>
+                    <input type="text" id="accountProxy" placeholder="http://user:pass@ip:port">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('accountModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Page Modal -->
+    <div class="modal" id="pageModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="pageModalTitle">Add Page</h3>
+                <button class="modal-close" onclick="closeModal('pageModal')">&times;</button>
+            </div>
+            <form id="pageForm">
+                <input type="hidden" id="pageId">
+                <div class="form-group">
+                    <label>Page URL</label>
+                    <input type="url" id="pageUrl" placeholder="https://www.facebook.com/pagename" required>
+                </div>
+                <div class="form-group">
+                    <label>Page Name</label>
+                    <input type="text" id="pageName" required>
+                </div>
+                <div class="form-group">
+                    <label>Access Token (optional)</label>
+                    <input type="text" id="pageAccessToken">
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <input type="text" id="pageCategory">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('pageModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create Task Modal -->
+    <div class="modal modal-large" id="taskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create Reaction Task</h3>
+                <button class="modal-close" onclick="closeModal('taskModal')">&times;</button>
+            </div>
+            <form id="taskForm">
+                <div class="form-section">
+                    <h4>Basic Information</h4>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Task Name</label>
+                            <input type="text" id="taskName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Select Post</label>
+                            <select id="taskPost" class="form-select" required></select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h4>Reaction Distribution</h4>
+                    <p class="help-text">Set percentage for each reaction type. Total must equal 100%.</p>
+                    <div class="reaction-distribution" id="reactionDistribution">
+                        <!-- Reaction inputs will be generated by JS -->
+                    </div>
+                    <div class="form-group">
+                        <label>Total Reactions</label>
+                        <input type="number" id="totalReactions" min="1" value="100" required>
+                        <small class="help-text">Total number of reactions to distribute</small>
+                    </div>
+                    <div class="distribution-summary">
+                        <span>Total: <span id="distributionTotal">0</span> / <span id="distributionTarget">100</span></span>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h4>Select Accounts</h4>
+                    <p class="help-text">Choose accounts that will perform the reactions</p>
+                    <div class="account-selection" id="accountSelection">
+                        <!-- Account checkboxes will be generated by JS -->
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('taskModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Task Detail Modal -->
+    <div class="modal modal-large" id="taskDetailModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="taskDetailTitle">Task Details</h3>
+                <button class="modal-close" onclick="closeModal('taskDetailModal')">&times;</button>
+            </div>
+            <div id="taskDetailContent">
+                <!-- Task details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Logs Modal -->
+    <div class="modal modal-large" id="logsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Task Logs</h3>
+                <button class="modal-close" onclick="closeModal('logsModal')">&times;</button>
+            </div>
+            <div class="logs-container" id="logsContainer">
+                <!-- Logs will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
